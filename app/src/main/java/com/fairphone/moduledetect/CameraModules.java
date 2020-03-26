@@ -2,7 +2,8 @@ package com.fairphone.moduledetect;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.preference.PreferenceManager;
+
+import androidx.preference.PreferenceManager;
 
 /**
  * Compare old and new camera sensors to detect changed camera modules

@@ -4,7 +4,7 @@
     android:sharedUserId="android.uid.system"
     android:versionCode="10101"
     android:versionName="1.1.1">
-    <uses-sdk android:targetSdkVersion="25" android:minSdkVersion="22"/>
+    <uses-sdk android:targetSdkVersion="28" android:minSdkVersion="28"/>
 
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
@@ -14,7 +14,7 @@
     <uses-permission android:name="com.fairphone.cameraswapinfo.permission.HANDLE_CAMERA_CHANGED" />
 
     <application
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:icon="@mipmap/ic_launcher_camera_swap"
         android:label="@string/app_name"
         android:supportsRtl="true">
