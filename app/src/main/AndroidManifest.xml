@@ -13,6 +13,12 @@
     <!-- System permission (requires platform signature) to start the camera swap service. -->
     <uses-permission android:name="com.fairphone.cameraswapinfo.permission.HANDLE_CAMERA_CHANGED" />
 
+    <!-- Permission to tell (third party) camera apps to reset their camera preferences. -->
+    <permission
+        android:name="com.fairphone.permission.CAMERA_PREFERENCES_WIPE"
+        android:protectionLevel="normal" />
+    <uses-permission android:name="com.fairphone.permission.CAMERA_PREFERENCES_WIPE" />
+
     <application
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher_camera_swap"
@@ -27,7 +33,6 @@
             </intent-filter>
         </receiver>
 
-        <service android:name=".ModuleDetectIntentService" android:exported="false" />
     </application>
 
 </manifest>

@@ -4,16 +4,25 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 
+import androidx.annotation.NonNull;
+
 public class BootUpReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {
-        if (intent.getAction().equals(Intent.ACTION_BOOT_COMPLETED)) {
-            CameraModules cm = new CameraModules(context);
-            cm.updateCameraDetection();
-            if (cm.changedSinceLastBoot()) {
-                ModuleDetectIntentService.startActionModuleChanged(context,
-                        cm.frontCameraChangedSinceLastBoot(), cm.mainCameraChangedSinceLastBoot());
-            }
+        if (!Intent.ACTION_BOOT_COMPLETED.equals(intent.getAction())) {
+            return;
         }
+        CameraModules modules = new CameraModules(context);
+        modules.updateCameraDetection();
+        if (modules.changedSinceLastBoot()) {
+            onCameraModulesChanged(context, modules);
+        }
+    }
+
+    private void onCameraModulesChanged(@NonNull Context context, @NonNull CameraModules modules) {
+        ModuleDetectUtils.handleActionModuleChanged(
+                context,
+                modules.frontCameraChangedSinceLastBoot(),
+                modules.mainCameraChangedSinceLastBoot());
     }
 }
