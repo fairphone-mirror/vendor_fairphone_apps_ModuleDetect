@@ -4,9 +4,6 @@ android {
     compileSdkVersion 25
     defaultConfig {
         applicationId "com.fairphone.moduledetect"
-        minSdkVersion 22
-        //noinspection OldTargetApi
-        targetSdkVersion 25
         versionCode 10101
         versionName "1.1.1"
     }
