@@ -1,5 +1,6 @@
 package com.fairphone.moduledetect;
 
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.util.Log;
@@ -56,6 +57,11 @@ public class ModuleDetectUtils {
         intent.putExtra(EXTRA_REAR_CAMERA_CHANGED, hasCameraModuleChanged);
         // Anyone can receive this broadcast; CameraSwapInfo is the most important receiver, but any
         // (third party) camera app can listen to it as well.
+        context.sendBroadcast(intent);
+
+        // Also send intent explicitly to Camera app, to avoid implicit broadcast restrictions
+        ComponentName componentName = new ComponentName("com.android.camera2", "com.android.camera.CameraSwapBroadcastReceiver");
+        intent.setComponent(componentName);
         context.sendBroadcast(intent);
     }
 
